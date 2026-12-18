@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "echo Build ready"
+    "prepare:game": "mkdir -p www && cp Block-Creat.html www/index.html",
+    "build": "npm run prepare:game && npx cap sync android",
+    "build:apk": "npm run build && cd android && chmod +x gradlew && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
